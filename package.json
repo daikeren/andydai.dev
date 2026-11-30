@@ -19,7 +19,7 @@
   "dependencies": {
     "@astrojs/mdx": "^4.3.14",
     "@astrojs/partytown": "^2.1.6",
-    "@astrojs/sitemap": "^3.7.4",
+    "@astrojs/sitemap": "^3.7.6",
     "@waline/client": "^3.16.2",
     "astro": "^5.18.2",
     "astro-compress": "^2.4.3",
@@ -38,7 +38,7 @@
     "rehype-slug": "^6.0.0",
     "remark-directive": "^4.0.0",
     "remark-math": "^6.0.0",
-    "sanitize-html": "^2.18.1",
+    "sanitize-html": "^2.18.2",
     "sharp": "^0.35.5",
     "twikoo": "^1.7.24",
     "unist-util-visit": "^5.2.0"
@@ -47,7 +47,7 @@
     "@antfu/eslint-config": "^6.7.3",
     "@astrojs/check": "^0.9.12",
     "@types/markdown-it": "^14.2.0",
-    "@types/node": "^25.9.9",
+    "@types/node": "^25.9.12",
     "@types/sanitize-html": "^2.16.2",
     "@unocss/astro": "66.13.0",
     "@unocss/eslint-plugin": "66.13.0",
