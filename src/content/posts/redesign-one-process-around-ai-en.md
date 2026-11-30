@@ -34,8 +34,6 @@ Nobody redesigns a whole company at once. We only did one process.
 
 ## The process we redesigned: software development
 
-Full disclosure: Codeer is a six-person team building an AI agent platform. Redesigning is much cheaper for us than for a company of hundreds. Being small also makes it easier to see what changed.
-
 We started with software development for a simple reason. Agents keep getting better at coding and debugging. If the process stays "humans write, humans review every line, only humans touch production," the process caps what the agent can do.
 
 We handed over permissions in three layers.
@@ -61,7 +59,7 @@ Once a process is redesigned, the org gets pushed along with it. If I started a 
 
 **Build tools for agents.** Interfaces built for people are often clumsy for agents. We spend time building tools just for agents, so fetching data, running checks and reporting results each have a fixed path.
 
-Most established companies can't do all three right away. But they point the direction: fewer handoffs, more visibility for agents, clear paths for them to act.
+Together they point one way: fewer handoffs, more visibility for agents, clear paths for them to act.
 
 ## Two questions managers ask most
 
@@ -79,7 +77,7 @@ We do both at once. We ship a quick first version for the customer to try, and p
 
 ### What if the AI gets it wrong?
 
-A lot of the worry is imagined: "Will the AI company steal our secrets?" "What if the AI gives a wrong answer?" These aren't unreasonable, but they need to be compared with what happens today.
+A lot of the worry is imagined: "Will the AI company steal our secrets?" "What if the AI gives a wrong answer?" Compare them with what happens today.
 
 I usually answer in three ways:
 
