@@ -5,6 +5,7 @@ import { getCollection, render } from 'astro:content'
 import ArticleSchema from '@/components/ArticleSchema.astro'
 import Comment from '@/components/Comment/Index.astro'
 import FAQ from '@/components/FAQ.astro'
+import PostCover from '@/components/PostCover.astro'
 import PostDate from '@/components/PostDate.astro'
 import RelatedPosts from '@/components/RelatedPosts.astro'
 import TagList from '@/components/TagList.astro'
@@ -101,7 +102,6 @@ const relatedPosts = await getRelatedPosts(post, currentLang, 3)
     tags={post.data.tags}
     faqs={post.data.faqs}
   />
-  <!-- Desktop outline, rendered into the identity rail -->
   {post.data.toc && <TOC slot="rail" variant="rail" headings={headings} />}
   <article class="heti">
     <header class="post-header">
@@ -119,7 +119,7 @@ const relatedPosts = await getRelatedPosts(post, currentLang, 3)
       <!-- Date -->
       <div
         id="post-date"
-        class="post-meta font-time"
+        class="post-meta"
         transition:name={`time-${slug}${currentLang ? `-${currentLang}` : ''}`}
         data-disable-theme-toggle-transition
       >
@@ -129,6 +129,7 @@ const relatedPosts = await getRelatedPosts(post, currentLang, 3)
           minutes={remarkPluginFrontmatter.minutes}
         />
       </div>
+      <PostCover {slug} />
     </header>
     <!-- TOC -->
     {post.data.toc && <TOC headings={headings} />}
@@ -160,24 +161,18 @@ const relatedPosts = await getRelatedPosts(post, currentLang, 3)
 <style>
   .post-header {
     position: relative;
-    margin-bottom: 2.5rem;
+    margin-bottom: clamp(1.5rem, 4vw, 2.5rem);
   }
 
   .post-meta {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.1rem 0.9rem;
+    gap: 0.1rem 0.55rem;
     margin-top: 1rem;
-    font-size: 0.78rem;
-    letter-spacing: 0.01em;
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: normal;
     color: var(--ink-muted);
-  }
-  .post-meta::before {
-    content: "";
-    width: 0.42rem;
-    height: 0.42rem;
-    border-radius: 1px;
-    background: oklch(var(--un-preset-theme-colors-accent));
   }
 </style>

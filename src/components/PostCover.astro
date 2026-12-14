@@ -1,0 +1,32 @@
+---
+import type { ImageMetadata } from 'astro'
+import { Image } from 'astro:assets'
+
+interface Props {
+  slug: string
+  thumbnail?: boolean
+}
+
+// Both translations share the same abbrlink and artwork.
+const covers = import.meta.glob<ImageMetadata>('/src/content/posts/_images/covers/*.webp', {
+  eager: true,
+  import: 'default',
+})
+const { slug, thumbnail = false } = Astro.props
+const cover = covers[`/src/content/posts/_images/covers/${slug}.webp`]
+---
+
+{cover && (
+  <Image
+    class="post-cover"
+    src={cover}
+    alt=""
+    width={thumbnail ? 576 : cover.width}
+    loading={thumbnail ? 'lazy' : 'eager'}
+    quality={85}
+  />
+)}
+
+<style>
+  .post-cover { display: block; width: 100%; height: auto; }
+</style>

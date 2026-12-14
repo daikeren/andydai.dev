@@ -29,20 +29,19 @@ export const themeConfig: ThemeConfig = {
   color: {
     // single theme — light only
     mode: "light", // light | dark | auto
-    // Palette: near-neutral ink-on-paper ramp (faint warm, NOT cream) +
-    // one signal-red signature accent (the "red-pen / errata / candor" mark).
+    // Prussian blue ink, cobalt links and yellow highlights.
     // oklch color picker: https://oklch.com/
     light: {
       // primary color — headings, strong text, hover ink
-      primary: "oklch(0.24 0.012 50)",
+      primary: "oklch(0.265 0.056 253)",
       // secondary color — long-form body text (≥4.5:1 on background)
-      secondary: "oklch(0.40 0.012 50)",
+      secondary: "oklch(0.40 0.032 250)",
       // background color — near-true off-white, faint warmth, not cream
-      background: "oklch(0.985 0.004 60)",
+      background: "oklch(0.988 0.005 90)",
       // highlight color — translucent accent wash for <mark>, selection, :target
-      highlight: "oklch(0.55 0.20 27 / 0.18)",
+      highlight: "oklch(0.87 0.15 86 / 0.55)",
       // accent color — links, active states, focus rings, precise details
-      accent: "oklch(0.505 0.18 27)",
+      accent: "oklch(0.47 0.178 263)",
     },
     dark: {
       // primary color

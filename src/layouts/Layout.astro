@@ -1,9 +1,7 @@
 ---
 import type { Language } from '@/i18n/config'
-import Button from '@/components/Button.astro'
 import Footer from '@/components/Footer.astro'
 import Header from '@/components/Header.astro'
-import Navbar from '@/components/Navbar.astro'
 import CodeCopyButton from '@/components/Widgets/CodeCopyButton.astro'
 import GithubCard from '@/components/Widgets/GithubCard.astro'
 import ImageZoom from '@/components/Widgets/ImageZoom.astro'
@@ -37,7 +35,7 @@ const {
   postImageId,
   supportedLangs = [],
 } = Astro.props
-const { isPost } = getPageInfo(Astro.url.pathname)
+const { isPost, isHome } = getPageInfo(Astro.url.pathname)
 const fontStyle = themeConfig.global.fontStyle === 'serif' ? 'font-serif' : 'font-sans'
 ---
 
@@ -47,22 +45,14 @@ const fontStyle = themeConfig.global.fontStyle === 'serif' ? 'font-serif' : 'fon
 >
   <Head {pageTitle} {pageDescription} {postTitle} {postDescription} {postImageId} {supportedLangs} />
   <body>
-    <div class="page-shell" class:list={[{ 'has-rail-outline': isPost }]}>
-      <aside class="masthead">
-        <Header />
-        <div class="masthead-controls">
-          <Navbar />
-          <Button supportedLangs={supportedLangs} />
-        </div>
-        <!-- Desktop-only rail content (the post outline). Hidden below the
-             rail breakpoint, where the masthead sits above the article. -->
+    <Header {supportedLangs} />
+    <div class="page-shell">
+      <div class="spread" class:list={[{ home: isHome }]}>
+        <main class="column">
+          <slot />
+        </main>
         <slot name="rail" />
-      </aside>
-
-      <main class="column">
-        <slot />
-      </main>
-
+      </div>
       <Footer />
     </div>
 
@@ -75,89 +65,29 @@ const fontStyle = themeConfig.global.fontStyle === 'serif' ? 'font-serif' : 'fon
 </html>
 
 <style>
-  /* --- Mobile / tablet: single column, masthead on top, site info at the bottom --- */
   .page-shell {
-    --pad-inline: clamp(1.4rem, 7vw, 3.25rem);
-    width: 100%;
-    max-width: 46rem;
+    width: min(66rem, 89%);
     margin-inline: auto;
-    padding-inline: var(--pad-inline);
-    padding-block: 2.25rem 3.5rem;
+    padding-bottom: 2rem;
     display: flex;
     flex-direction: column;
-    min-height: 100dvh;
+    min-height: calc(100dvh - 6rem);
   }
-
-  /* Stacked above the article on phones, so it is spending the reader's first
-     screen. Kept tight here and given room back in the desktop rail below,
-     where it costs nothing. */
-  .masthead {
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
-    margin-bottom: 2.25rem;
+  .spread {
+    flex: 1;
+    width: 100%;
+    max-width: 42rem;
+    margin-inline: auto;
+    padding-top: clamp(2.25rem, 5vw, 4rem);
   }
-
-  /* Mobile: nav sits left, theme/lang controls sit right on the same row */
-  .masthead-controls {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1.5rem;
-  }
-
-  .column {
-    flex: 1 1 auto;
-    min-width: 0;
-  }
-
-  /* --- Desktop: sticky identity rail + reading column --- */
+  .home { max-width: none; padding-top: 0; }
   @media (min-width: 1024px) {
-    .page-shell {
-      --rail: 13rem;
-      --gap: clamp(2.5rem, 5vw, 5rem);
-      --measure: 42rem;
-      --edge: clamp(3.5rem, 9vh, 5.5rem);
-      max-width: none;
-      margin-inline: 0;
-      padding: 0;
+    .spread:global(:has(> .toc-rail)) {
       display: grid;
-      column-gap: var(--gap);
-      grid-template-columns:
-        [rail] var(--rail)
-        [main] minmax(0, var(--measure));
-      grid-template-rows: 1fr auto;
-      justify-content: center;
+      grid-template-columns: minmax(0, 42rem) minmax(14rem, 1fr);
+      gap: 7%;
+      max-width: none;
       align-items: start;
-    }
-
-    /* Post pages put the outline in the rail, which needs the extra width to
-       set two-line entries. 15rem + gap + measure still clears 1024px. */
-    .page-shell.has-rail-outline {
-      --rail: 15rem;
-    }
-
-    .masthead {
-      grid-column: rail;
-      grid-row: 1;
-      position: sticky;
-      top: var(--edge);
-      margin-bottom: 0;
-      gap: 2.25rem;
-    }
-
-    /* Stack nav above the controls in the rail */
-    .masthead-controls {
-      flex-direction: column;
-      align-items: flex-start;
-      justify-content: flex-start;
-      gap: 1.75rem;
-    }
-
-    .column {
-      grid-column: main;
-      grid-row: 1 / 3;
-      padding-block: var(--edge);
     }
   }
 </style>

@@ -6,7 +6,7 @@ import { getPageInfo } from '@/utils/page'
 interface Props {
   headings: MarkdownHeading[]
   /**
-   * `rail` renders the sticky desktop outline in the identity rail;
+   * `rail` renders the sticky desktop outline beside the article;
    * `inline` renders the collapsible version above the article on phones.
    * Exactly one is visible at a time (CSS), so both can ship in the markup
    * without a runtime move between containers.
@@ -106,27 +106,21 @@ const isRail = variant === 'rail'
 
   /* --- Inline (phones): a disclosure above the article --- */
   .toc-inline {
-    margin: 0 0 2.25rem;
-    padding: 0.9rem 0 1.05rem;
-    border-top: 1px solid oklch(var(--un-preset-theme-colors-secondary) / 0.16);
-    border-bottom: 1px solid oklch(var(--un-preset-theme-colors-secondary) / 0.16);
-  }
-  /* Collapsed, this is a single control — it does not need a block's worth of
-     padding under it. */
-  .toc-inline:not([open]) {
-    padding-bottom: 0.9rem;
+    margin: 0 0 1.5rem;
+    border-block: 1px solid var(--rule);
   }
 
   .toc-summary {
     display: flex;
+    width: 100%;
+    margin: 0;
     align-items: center;
     gap: 0.45rem;
     cursor: pointer;
     list-style: none;
     user-select: none;
-    /* Enlarges the tap target without changing the visual rhythm. */
-    padding-block: 0.35rem;
-    margin-block: -0.35rem;
+    min-height: 3rem;
+    justify-content: space-between;
   }
   .toc-summary::-webkit-details-marker {
     display: none;
@@ -142,8 +136,8 @@ const isRail = variant === 'rail'
   /* The caret is what makes the label read as a control rather than a
      decorative label sitting above the list. */
   .toc-caret {
-    width: 0.72rem;
-    height: 0.72rem;
+    width: 1rem;
+    height: 1rem;
     color: var(--ink-muted);
     transition:
       transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
@@ -156,17 +150,16 @@ const isRail = variant === 'rail'
   .toc-label {
     margin: 0;
     font-family: var(--font-mono);
-    font-size: 0.72rem;
+    font-size: 0.875rem;
     font-weight: 500;
-    letter-spacing: 0.13em;
-    text-transform: uppercase;
+    letter-spacing: 0.04em;
     color: var(--ink-muted);
     transition: color 0.16s ease-out;
   }
 
   /* --- Shared list --- */
   .toc-list {
-    margin: 0.95rem 0 0;
+    margin: 0 0 0.5rem;
     padding: 0;
     list-style: none;
     counter-reset: toc;
@@ -176,10 +169,9 @@ const isRail = variant === 'rail'
     margin: 0;
     line-height: 1.55;
   }
-  /* Touch-first spacing: a 0.88rem link is ~21px tall, so the gap is doing the
-     work of making each entry separately tappable. */
-  .toc-item + .toc-item {
-    margin-top: 0.85rem;
+  .toc-inline .toc-link {
+    min-height: 44px;
+    padding-block: 0.65rem;
   }
   .toc-item.is-h3 {
     margin-left: 1.1rem;
@@ -189,7 +181,8 @@ const isRail = variant === 'rail'
   }
 
   .toc-link {
-    display: inline-block;
+    display: flex;
+    align-items: baseline;
     font-size: 0.88rem;
     color: oklch(var(--un-preset-theme-colors-secondary));
     text-decoration: none;
@@ -213,10 +206,9 @@ const isRail = variant === 'rail'
   /* --- Rail (desktop): sticky outline, reading position marked --- */
   @media (min-width: 1024px) {
     .toc-rail {
-      /* Sits in the ~600px of rail the masthead was leaving empty. Capped and
-         scrollable so a long outline can never outgrow the viewport and push
-         the sticky rail out of reach. */
-      max-height: calc(100dvh - var(--edge, 4rem) - 19rem);
+      position: sticky;
+      top: 3rem;
+      max-height: calc(100dvh - 6rem);
       overflow-y: auto;
       overscroll-behavior: contain;
       scrollbar-width: thin;
@@ -247,14 +239,15 @@ const isRail = variant === 'rail'
 
     .toc-rail .toc-link {
       position: relative;
-      font-size: 0.8rem;
+      font-size: 0.875rem;
       line-height: 1.5;
-      color: oklch(var(--un-preset-theme-colors-secondary) / 0.78);
+      color: var(--ink-muted);
+    }
+    .toc-rail .toc-link:is(:hover, :focus-visible) {
+      color: oklch(var(--un-preset-theme-colors-accent));
     }
     .toc-rail .is-h2 > .toc-link::before {
       margin-right: 0.5rem;
-      font-size: 0.68rem;
-      opacity: 0.75;
     }
 
     /* Reading position. Set by the scroll-spy script below; if the script

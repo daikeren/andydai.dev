@@ -30,6 +30,7 @@
 .heti .post-title,
 .heti .post-title :where(span) {
   --at-apply: 'c-primary';
+  font-family: var(--display);
   font-weight: 700;
   font-size: clamp(1.75rem, 1.28rem + 2.5vw, 2.7rem);
   line-height: 1.22;
@@ -38,6 +39,10 @@
 }
 .heti .post-title {
   margin: 0 0 0.4rem;
+}
+.heti .post-title:lang(zh) {
+  line-height: 1.35;
+  line-break: strict;
 }
 
 /* Headings */
@@ -78,7 +83,7 @@
   font-weight: 650;
   color: oklch(var(--un-preset-theme-colors-secondary));
 }
-.heti :where(h1, h2, h3) {
+.heti :where(h1:not(.post-title), h2, h3) {
   --at-apply: 'text-balance cjk:text-pretty cjk:tracking-wider';
 }
 /* Sectioning rhythm: an h2 opens a new section, so it gets a clear gap above

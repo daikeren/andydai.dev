@@ -5,7 +5,11 @@
   --font-sans: "Mona Sans", "CJK", system-ui, -apple-system, "PingFang TC", "Heiti TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
   --font-mono: "JetBrains Mono", "CJK", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   /* Low-emphasis metadata ink — quieter than body, still AA (5.8:1 on bg) */
-  --ink-muted: oklch(0.50 0.012 50);
+  --ink-muted: oklch(0.495 0.036 250);
+  --ink: oklch(var(--un-preset-theme-colors-primary));
+  --signal: oklch(0.65 0.21 33);
+  --display: Georgia, "Times New Roman", "Songti TC", "Noto Serif CJK TC", "Noto Serif TC", serif;
+  --rule: oklch(var(--un-preset-theme-colors-secondary) / 0.2);
 }
 
 html {

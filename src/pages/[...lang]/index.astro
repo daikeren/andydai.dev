@@ -5,7 +5,7 @@ import { allLocales } from '@/config'
 import { getLangFromLocale, getLangRouteParam } from '@/i18n/lang'
 import { ui } from '@/i18n/ui'
 import Layout from '@/layouts/Layout.astro'
-import { getPinnedPosts, getPostsByYear } from '@/utils/content'
+import { getPinnedPosts, getRegularPosts } from '@/utils/content'
 
 export async function getStaticPaths() {
   return allLocales.map(lang => ({
@@ -14,73 +14,90 @@ export async function getStaticPaths() {
 }
 
 const currentLang = getLangFromLocale(Astro.currentLocale)
-const currentUI = ui[currentLang as keyof typeof ui] ?? {}
-const pinnedPosts = await getPinnedPosts(currentLang)
-const postsByYear = await getPostsByYear(currentLang)
-const homePageTitle = currentLang === 'en'
+const currentUI = ui[currentLang]
+const posts = [...await getPinnedPosts(currentLang), ...await getRegularPosts(currentLang)]
+const english = currentLang === 'en'
+const homePageTitle = english
   ? 'Andy\'s System - AI, Engineering, Startups'
   : `${currentUI.title} - ${currentUI.subtitle}`
+const topics = [
+  ['', english ? 'All posts' : '全部文章'],
+  ['ai-adoption', english ? 'AI adoption' : 'AI 導入'],
+  ['ai-engineering', english ? 'AI engineering' : 'AI 工程'],
+  ['engineering-management', english ? 'Leadership' : '團隊管理'],
+  ['startup', english ? 'Startups' : '創業'],
+].filter(([tag]) => !tag || posts.some(post => post.data.tags?.includes(tag)))
 ---
 
-<Layout
-  pageTitle={homePageTitle}
-  pageDescription={currentUI.description}
-  supportedLangs={allLocales}
->
+<Layout pageTitle={homePageTitle} pageDescription={currentUI.description} supportedLangs={allLocales}>
   <SiteSchema
     siteUrl={new URL(Astro.url.pathname, Astro.url.origin).href}
     name={currentUI.title}
     description={currentUI.description}
     lang={currentLang}
   />
-  <div class="index">
-    {pinnedPosts.length > 0 && (
-      <section class="index-group">
-        <h2 class="index-group-label index-pinned font-time">{currentUI.pinned}</h2>
-        <PostList posts={pinnedPosts} lang={currentLang} pinned={true} />
-      </section>
-    )}
-
-    {[...postsByYear.entries()].map(([year, posts]) => (
-      <section class="index-group">
-        <h2 class="index-group-label font-time">{year}</h2>
-        <PostList posts={posts} lang={currentLang} />
-      </section>
+  <div class="topics" role="group" aria-label={english ? 'Filter by topic' : '依主題篩選'}>
+    {topics.map(([tag, label]) => (
+      <button type="button" value={tag} aria-pressed={!tag}>{label}</button>
     ))}
   </div>
+  <PostList posts={posts} lang={currentLang} />
 </Layout>
 
+<script>
+  document.addEventListener('astro:page-load', () => {
+    const topics = document.querySelector<HTMLElement>('.topics')
+    if (!topics)
+      return
+    const rows = document.querySelectorAll<HTMLElement>('[data-topics]')
+    const buttons = Array.from(topics.querySelectorAll('button'))
+    function selectTopic(topic: string) {
+      buttons.forEach(button => button.setAttribute('aria-pressed', String(button.value === topic)))
+      rows.forEach((row) => {
+        row.hidden = !!topic && !row.dataset.topics?.split(' ').includes(topic)
+      })
+    }
+
+    // Restore the list on Back without carrying the filter into a fresh visit.
+    const saved = buttons.find(button => button.value === history.state?.topic)
+    if (saved)
+      selectTopic(saved.value)
+    topics.onclick = ({ target }) => {
+      if (!(target instanceof HTMLButtonElement))
+        return
+      selectTopic(target.value)
+      history.replaceState({ ...history.state, topic: target.value }, '')
+    }
+  })
+</script>
+
 <style>
-  /* Has to clear the gap between rows inside a group, or the year rule stops
-     reading as a divider and just looks like another row. */
-  .index-group + .index-group {
-    margin-top: 4.25rem;
-  }
-
-  .index-group-label {
+  .topics {
     display: flex;
-    align-items: center;
-    gap: 0.9rem;
-    margin: 0 0 1.75rem;
-    font-size: 0.78rem;
-    font-weight: 500;
-    letter-spacing: 0.1em;
+    flex-wrap: wrap;
+    gap: 0 clamp(0.5rem, 3vw, 2.4rem);
+    border-bottom: 1px solid var(--rule);
+  }
+  @media (scripting: none) {
+    .topics { display: none; }
+  }
+  button {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0.65rem 0 0.85rem;
+    font-size: clamp(0.875rem, 2vw, 1rem);
+    font-weight: 550;
     color: var(--ink-muted);
+    cursor: pointer;
+    transition: color 0.16s ease-out;
   }
-  .index-group-label::after {
-    content: "";
-    flex: 1;
-    height: 1px;
-    background: oklch(var(--un-preset-theme-colors-secondary) / 0.13);
+  button:hover, button:focus-visible { color: oklch(var(--un-preset-theme-colors-accent)); }
+  button[aria-pressed='true'] {
+    box-shadow: inset 0 -3px var(--ink);
+    color: var(--ink);
   }
-
-  /* The pinned group previously ran straight into the first year with no
-     label, so it read as an unexplained set of posts out of date order. */
-  .index-pinned {
-    text-transform: uppercase;
-    color: oklch(var(--un-preset-theme-colors-accent));
-  }
-  .index-pinned::after {
-    background: oklch(var(--un-preset-theme-colors-accent) / 0.25);
+  @media (max-width: 480px) {
+    .topics:lang(zh) { justify-content: space-between; }
+    .topics:lang(en) { column-gap: 1.25rem; }
   }
 </style>

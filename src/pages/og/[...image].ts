@@ -42,7 +42,7 @@ export const { getStaticPaths, GET } = await OGImageRoute({
     description: page.description,
     logo: {
       path: './public/icons/og-logo.png', // Required local path and PNG format
-      size: [250],
+      size: [72],
     },
     border: {
       color: [242, 241, 245],
