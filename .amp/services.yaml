@@ -1,0 +1,5 @@
+services:
+  dev:
+    command: pnpm astro dev --host 127.0.0.1 --port "$PORT"
+    portal:
+      title: Blog dev server
